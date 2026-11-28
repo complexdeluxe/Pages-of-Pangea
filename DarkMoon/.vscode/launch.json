@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Dark Moon",
+            "request": "launch",
+            "mainClass": "darkmoon.DarkMoon",
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}
