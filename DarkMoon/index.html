@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<!--
+  Dark Moon in the browser.
+
+  Browsers can't run Java, so this page loads CheerpJ (a Java runtime made
+  for the web) and runs the same .jar you'd run on your computer.
+
+  In CheerpJ, "/app/..." means "a file on this website". So
+  "/app" + this page's folder + "web/darkmoon.jar" is web/darkmoon.jar next
+  to this page. That's how it finds the game, the mp3 decoder and the songs.
+-->
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dark Moon</title>
+  <style>
+    html, body { margin: 0; height: 100%; background: #000; color: #cde; font-family: sans-serif; overflow: hidden; }
+    #game { position: fixed; inset: 0; }
+    #loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+    #loading small { opacity: .6; }
+  </style>
+  <!-- CheerpJ 5: the Java runtime for the browser (free for personal projects). -->
+  <script src="https://cjrtnc.leaningtech.com/5.0/loader.js"></script>
+</head>
+<body>
+  <div id="game"></div>
+  <div id="loading">
+    <div>Loading Dark Moon...</div>
+    <small>The first visit takes a little while. Click the game, then use the keyboard.</small>
+  </div>
+  <script>
+    (async function () {
+      // This page's folder, e.g. "/Pages-of-Pangea/DarkMoon/"
+      const here = location.pathname.replace(/[^/]*$/, "");
+      const app = "/app" + here;
+
+      await cheerpjInit({
+        version: 17,                          // run Java 17
+        javaProperties: [                     // like "java -Dname=value"
+          "darkmoon.web=true",                // full-page window, Esc doesn't quit
+          "darkmoon.assets=" + app + "assets",
+          "darkmoon.save=/files/darkmoon"     // high scores live in the browser's storage
+        ]
+      });
+      cheerpjCreateDisplay(-1, -1, document.getElementById("game"));   // -1 = fill the page
+      document.getElementById("loading").remove();
+      await cheerpjRunMain("darkmoon.DarkMoon",
+                           app + "web/darkmoon.jar:" + app + "lib/jlayer-1.0.1.jar");
+    })();
+  </script>
+</body>
+</html>
